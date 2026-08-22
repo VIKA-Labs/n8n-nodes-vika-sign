@@ -1,0 +1,16 @@
+{
+  "name": "n8n-nodes-vika-sign",
+  "version": "1.0.0",
+  "description": "Official VIKA Sign nodes for n8n",
+  "license": "MIT",
+  "keywords": ["n8n-community-node-package", "vika", "signature", "agreements", "webhooks"],
+  "main": "index.js",
+  "files": ["dist"],
+  "scripts": {"lint":"node --check dist/nodes/VikaSign/VikaSign.node.js && node --check dist/nodes/VikaSign/VikaSignTrigger.node.js && node --check dist/nodes/VikaSign/GenericFunctions.js","build":"npm run lint"},
+  "peerDependencies": {"n8n-workflow": ">=2.0.0"},
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": ["dist/credentials/VikaSignApi.credentials.js", "dist/credentials/VikaSignOAuth2Api.credentials.js"],
+    "nodes": ["dist/nodes/VikaSign/VikaSign.node.js", "dist/nodes/VikaSign/VikaSignTrigger.node.js"]
+  }
+}
