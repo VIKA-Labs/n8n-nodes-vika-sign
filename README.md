@@ -2,7 +2,7 @@
 
 O pacote contém:
 
-- `VIKA Sign`: node de ação, também utilizável como AI Tool, para acordos, participantes, envio, templates e contratos;
+- `VIKA Sign`: node de ação, também utilizável como AI Tool, para acordos, participantes, aceite, lotes, templates, contratos e relatórios;
 - `VIKA Sign Trigger`: trigger instantâneo com cadastro/remoção automática do webhook e validação HMAC;
 - credenciais API key e OAuth2.
 

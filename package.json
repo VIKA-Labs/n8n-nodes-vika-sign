@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-vika-sign",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Official VIKA Sign nodes for n8n",
   "license": "MIT",
   "keywords": ["n8n-community-node-package", "vika", "signature", "agreements", "webhooks"],
