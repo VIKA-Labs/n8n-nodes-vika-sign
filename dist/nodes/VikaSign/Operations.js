@@ -186,6 +186,23 @@ function extendDescription(description) {
                         required: true,
                     },
                     {
+                        displayName: "Language",
+                        name: "locale",
+                        type: "options",
+                        default: "pt-BR",
+                        description: "Language of the invitation emails, reminders and signing page for this participant",
+                        options: [
+                            { name: "Chinese (Simplified)", value: "zh-CN" },
+                            { name: "English (United States)", value: "en-US" },
+                            { name: "French", value: "fr-FR" },
+                            { name: "German", value: "de-DE" },
+                            { name: "Italian", value: "it-IT" },
+                            { name: "Japanese", value: "ja-JP" },
+                            { name: "Portuguese (Brazil)", value: "pt-BR" },
+                            { name: "Spanish (Spain)", value: "es-ES" },
+                        ],
+                    },
+                    {
                         displayName: "Name",
                         name: "name",
                         type: "string",
