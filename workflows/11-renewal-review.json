@@ -1,0 +1,50 @@
+{
+  "name": "VIKA Sign - Prepare renewal review",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "Provisional renewal plan",
+      "name": "Provisional renewal plan",
+      "type": "CUSTOM.vikaSign",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "renewal",
+        "operation": "plan",
+        "linkedContractId": "REPLACE_WITH_CONTRACT_ID",
+        "horizonDays": 180
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Provisional renewal plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

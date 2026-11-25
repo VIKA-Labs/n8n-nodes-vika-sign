@@ -1,0 +1,188 @@
+import { NodeOperationError, NodeConnectionTypes } from 'n8n-workflow';
+import type { INodeTypeDescription, IExecuteFunctions, INodeExecutionData, INodeType, IDataObject } from "n8n-workflow";
+import { vikaApiRequest, vikaApiList, responseData, parameter } from "./GenericFunctions";
+
+class VikaSignLookup implements INodeType {
+  
+  description: INodeTypeDescription = {
+      displayName: "VIKA Sign Lookup",
+      name: "vikaSignLookup",
+      icon: {light: "file:vikaSign.svg",dark: "file:vikaSign.svg"},
+      group: ["transform"],
+      version: 1,
+subtitle: '={{$parameter["resource"] || "Events"}}',
+      description: "Read-only VIKA Sign data for AI agents and workflows",
+      defaults: { name: "VIKA Sign Lookup" },
+      inputs: [NodeConnectionTypes.Main],
+      outputs: [NodeConnectionTypes.Main],
+      usableAsTool: true,
+      credentials: [
+        {
+          name: "vikaSignApi",
+          required: true,
+          displayOptions: { show: { authentication: ["apiKey"] } },
+        },
+        {
+          name: "vikaSignOAuth2Api",
+          required: true,
+          displayOptions: { show: { authentication: ["oAuth2"] } },
+        },
+      ],
+      properties: [
+        {
+          displayName: "Authentication",
+          name: "authentication",
+          type: "options",
+          options: [
+            { name: "API Key", value: "apiKey" },
+            { name: "OAuth2", value: "oAuth2" },
+          ],
+          default: "apiKey",
+        },
+        {
+          displayName: "Resource",
+          name: "resource",
+          type: "options",
+          noDataExpression: true,
+          options: [
+            { name: "Agreement", value: "agreement" },
+            { name: "Contract", value: "contract" },
+            { name: "Template", value: "template" },
+            { name: "Executive Report", value: "report" },
+          ],
+          default: "agreement",
+        },
+        {
+          displayName: "Operation",
+          name: "operation",
+          type: "options",
+          noDataExpression: true,
+          options: [
+            { name: "List", value: "list" },
+            { name: "Get", value: "get" },
+            { name: "Risk Summary", value: "riskSummary" },
+            { name: "Risk With Evidence", value: "riskEvidence" },
+          ],
+          default: "list",
+          displayOptions: { hide: { resource: ["report"] } },
+        },
+        {
+          displayName: "ID",
+          name: "recordId",
+          type: "string",
+          default: "",
+          required: true,
+          displayOptions: {
+            show: { operation: ["get", "riskSummary", "riskEvidence"] },
+            hide: { resource: ["report"] },
+          },
+        },
+        {
+          displayName: "Search",
+          name: "query",
+          type: "string",
+          default: "",
+          displayOptions: {
+            show: { operation: ["list"] },
+            hide: { resource: ["report", "template"] },
+          },
+        },
+        {
+          displayName: "Page Size",
+          name: "pageSize",
+          type: "number",
+          default: 25,
+          typeOptions: { minValue: 1, maxValue: 100 },
+          displayOptions: {
+            show: { operation: ["list"] },
+            hide: { resource: ["report"] },
+          },
+        },
+        {
+          displayName: "Offset",
+          name: "offset",
+          type: "number",
+          default: 0,
+          typeOptions: { minValue: 0 },
+          displayOptions: {
+            show: { operation: ["list"] },
+            hide: { resource: ["report"] },
+          },
+        },
+      ],
+    };
+  async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
+    const output: INodeExecutionData[] = [],
+      paths: Record<string, string> = {
+        agreement: "agreements",
+        contract: "contracts",
+        template: "templates",
+      };
+    for (let i = 0; i < this.getInputData().length; i++) {
+      try {
+        const resource = parameter(this, "resource", i),
+          operation = parameter(this, "operation", i, "list");
+        let result;
+        if (resource === "report")
+          result = await vikaApiRequest.call(
+            this,
+            "GET",
+            "/api/v1/reports/summary",
+          );
+        else if (paths[resource]) {
+          const path = `/api/v1/${paths[resource]}`;
+          if (["riskSummary","riskEvidence"].includes(operation) && resource !== "contract")
+            throw new NodeOperationError(this.getNode(), "Risk Summary applies only to contracts.");
+          result = ["get", "riskSummary", "riskEvidence"].includes(operation)
+            ? await vikaApiRequest.call(
+                this,
+                "GET",
+                `${path}/${encodeURIComponent(parameter(this, "recordId", i)) + (operation==='riskEvidence'?'/risk-evidence':'')}`,
+              )
+            : await vikaApiList.call(
+                this,
+                path,
+                {
+                  q: parameter(this, "query", i, ""),
+                  limit: parameter(this, "pageSize", i, 25),
+                  offset: parameter(this, "offset", i, 0),
+                },
+                false,
+              );
+          if (operation === "riskSummary") {
+            const contract = responseData<{
+              id: string;
+              data?: {
+                name?: string;
+                risk?: IDataObject;
+                endDate?: string;
+                renewal?: IDataObject;
+              };
+            }>(result);
+            result = {
+              data: {
+                id: contract.id,
+                name: contract.data?.name || null,
+                risk: contract.data?.risk || null,
+                endDate: contract.data?.endDate || null,
+                renewal: contract.data?.renewal || null,
+              },
+            };
+          }
+        } else throw new NodeOperationError(this.getNode(), "Unsupported read-only resource.");
+        const data = responseData<IDataObject | IDataObject[]>(result);
+        for (const row of Array.isArray(data) ? data : [data])
+          output.push({ json: row || {}, pairedItem: { item: i } });
+      } catch (error) {
+        if (this.continueOnFail())
+          output.push({
+            json: { error: error.message },
+            pairedItem: { item: i },
+          });
+        else throw new NodeOperationError(this.getNode(), error as Error);
+      }
+    }
+    return [output];
+  }
+}
+export { VikaSignLookup };

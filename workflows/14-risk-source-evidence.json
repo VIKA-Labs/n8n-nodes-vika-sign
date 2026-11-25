@@ -1,0 +1,49 @@
+{
+  "name": "VIKA Sign - Read risk with verified source evidence",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "Read risk with verified source evidence",
+      "name": "Read risk with verified source evidence",
+      "type": "CUSTOM.vikaSign",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "contract",
+        "operation": "riskEvidence",
+        "contractId": "REPLACE_WITH_CONTRACT_ID"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read risk with verified source evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

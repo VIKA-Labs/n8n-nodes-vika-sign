@@ -1,0 +1,49 @@
+{
+  "name": "VIKA Sign - Request human approval for AI write",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "Request human approval for AI write",
+      "name": "Request human approval for AI write",
+      "type": "CUSTOM.vikaSign",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "aiWrite",
+        "operation": "request",
+        "aiWriteJson": "{\"operation\": \"obligation.create\", \"approverUserId\": \"REPLACE_WITH_USER_ID\", \"idempotencyKey\": \"REPLACE_WITH_UNIQUE_OPERATION_KEY\", \"payload\": {\"contractId\": \"REPLACE_WITH_CONTRACT_ID\", \"title\": \"REPLACE_WITH_REVIEWED_TITLE\"}}"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Request human approval for AI write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

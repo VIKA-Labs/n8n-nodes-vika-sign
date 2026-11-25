@@ -1,16 +1,61 @@
 {
   "name": "n8n-nodes-vika-sign",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "description": "Official VIKA Sign nodes for n8n",
   "license": "MIT",
-  "keywords": ["n8n-community-node-package", "vika", "signature", "agreements", "webhooks"],
-  "main": "index.js",
-  "files": ["dist"],
-  "scripts": {"lint":"node --check dist/nodes/VikaSign/VikaSign.node.js && node --check dist/nodes/VikaSign/VikaSignTrigger.node.js && node --check dist/nodes/VikaSign/GenericFunctions.js","build":"npm run lint"},
-  "peerDependencies": {"n8n-workflow": ">=2.0.0"},
+  "keywords": [
+    "n8n-community-node-package",
+    "vika",
+    "signature",
+    "agreements",
+    "webhooks"
+  ],
+  "files": [
+    "dist",
+    "workflows",
+    "MIGRATION.md",
+    "COMPATIBILITY.md",
+    "CHANGELOG.md",
+    "scripts/prepare-workflows.cjs"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "typecheck": "tsc --noEmit",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "node --test test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
   "n8n": {
     "n8nNodesApiVersion": 1,
-    "credentials": ["dist/credentials/VikaSignApi.credentials.js", "dist/credentials/VikaSignOAuth2Api.credentials.js"],
-    "nodes": ["dist/nodes/VikaSign/VikaSign.node.js", "dist/nodes/VikaSign/VikaSignTrigger.node.js"]
+    "credentials": [
+      "dist/credentials/VikaSignApi.credentials.js",
+      "dist/credentials/VikaSignOAuth2Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/VikaSign/VikaSign.node.js",
+      "dist/nodes/VikaSign/VikaSignTrigger.node.js",
+      "dist/nodes/VikaSign/VikaSignLookup.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "0.57.4",
+    "@types/node": "26.6.6",
+    "n8n-workflow": "2.48.3",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3"
+  },
+  "homepage": "https://sign.vikasign.com",
+  "author": {
+    "name": "VIKA Sign",
+    "email": "suporte@vikasign.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://vikalabs.visualstudio.com/VIKASign/_git/VIKASign",
+    "directory": "connectors/n8n"
   }
 }

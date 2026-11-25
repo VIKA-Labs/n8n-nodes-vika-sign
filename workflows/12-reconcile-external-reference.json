@@ -1,0 +1,50 @@
+{
+  "name": "VIKA Sign - Reconcile CRM reference",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "Find existing agreement",
+      "name": "Find existing agreement",
+      "type": "CUSTOM.vikaSign",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "agreement",
+        "operation": "list",
+        "externalId": "REPLACE_WITH_CRM_RECORD_ID",
+        "fetchAll": true
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find existing agreement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

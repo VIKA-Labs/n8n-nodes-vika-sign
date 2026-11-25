@@ -1,0 +1,10 @@
+{
+  "name": "VIKA Sign - Batch with row validation (send disabled)",
+  "nodes": [
+    {"id":"manual","name":"Manual Trigger","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[240,300],"parameters":{}},
+    {"id":"vika-batch","name":"Create VIKA batch draft","type":"CUSTOM.vikaSign","typeVersion":1,"position":[480,300],"parameters":{"authentication":"apiKey","resource":"batch","operation":"create","batchName":"Homologation batch","batchTemplateId":"REPLACE_WITH_PUBLISHED_TEMPLATE_ID","batchItemsSource":"input","batchRejectInvalid":true,"batchSend":false,"idempotencyKey":"REPLACE_WITH_UNIQUE_BATCH_KEY_001"}}
+  ],
+  "connections":{"Manual Trigger":{"main":[[{"node":"Create VIKA batch draft","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},
+  "active":false
+}

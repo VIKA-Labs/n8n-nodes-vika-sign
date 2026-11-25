@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {VikaSign}=require('../dist/nodes/VikaSign/VikaSign.node'),{VikaSignLookup}=require('../dist/nodes/VikaSign/VikaSignLookup.node');
+function context(p,request){return {getNode:()=>({name:'QA'}),getInputData:()=>[{json:{}}],getNodeParameter:(key,_i,fallback)=>p[key]??fallback,getCredentials:async()=>({baseUrl:'https://sign.vikasign.com'}),helpers:{httpRequestWithAuthentication:async(_c,o)=>request(o)},continueOnFail:()=>false};}
+test('post-signature nodes use contract scoped routes and exact approval payloads',async()=>{
+ const calls=[],p={resource:'renewal',operation:'prepare',linkedContractId:'c',postSignatureKey:'post-signature-qa'};const ctx=context(p,o=>{calls.push(o);return {data:{id:'result'}};});
+ await new VikaSign().execute.call(ctx);p.resource='postSignature';p.operation='reconcile';p.lifecycleContractId='c';await new VikaSign().execute.call(ctx);
+ const body={operation:'obligation.create',approverUserId:'u',idempotencyKey:'ai-exact-key',payload:{contractId:'c',title:'QA'}};p.resource='aiWrite';p.aiWriteJson=JSON.stringify(body);p.operation='request';await new VikaSign().execute.call(ctx);p.operation='execute';p.aiApprovalId='approval';await new VikaSign().execute.call(ctx);
+ assert.deepEqual(calls.map(o=>new URL(o.url).pathname),['/api/v1/contracts/c/renewal-review','/api/v1/contracts/c/lifecycle-reconcile','/api/v1/ai-write-approvals','/api/v1/ai-write-approvals/approval/execute']);assert.deepEqual(calls[2].body,body);assert.deepEqual(calls[3].body,body);assert.equal(calls[3].headers['Idempotency-Key'],'ai-exact-key');
+});
+test('read-only lookup can retrieve risk evidence without exposing write operations',async()=>{
+ const calls=[],ctx=context({resource:'contract',operation:'riskEvidence',recordId:'c'},o=>{calls.push(o);return {data:{contractId:'c',evidence:[{locator:{page:2}}]}};});const node=new VikaSignLookup(),r=await node.execute.call(ctx);assert.equal(calls[0].method,'GET');assert.ok(calls[0].url.endsWith('/contracts/c/risk-evidence'));assert.equal(r[0][0].json.evidence[0].locator.page,2);assert.equal(node.description.usableAsTool,true);assert.notEqual(new VikaSign().description.usableAsTool,true);
+});

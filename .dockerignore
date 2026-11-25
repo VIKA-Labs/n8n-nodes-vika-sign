@@ -1,0 +1,6 @@
+*
+!Dockerfile.sandbox
+!index.js
+!package.json
+!dist/
+!dist/**

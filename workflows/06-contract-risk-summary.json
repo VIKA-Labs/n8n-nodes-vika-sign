@@ -1,0 +1,10 @@
+{
+  "name": "VIKA Sign - Contract risk summary for review",
+  "nodes": [
+    {"id":"manual","name":"Manual Trigger","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[240,300],"parameters":{}},
+    {"id":"vika-risk","name":"Read VIKA contract risk","type":"CUSTOM.vikaSignLookup","typeVersion":1,"position":[480,300],"parameters":{"authentication":"apiKey","resource":"contract","operation":"riskSummary","recordId":"REPLACE_WITH_CONTRACT_ID"}}
+  ],
+  "connections":{"Manual Trigger":{"main":[[{"node":"Read VIKA contract risk","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},
+  "active":false
+}

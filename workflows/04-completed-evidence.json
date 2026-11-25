@@ -1,0 +1,11 @@
+{
+  "name": "VIKA Sign - Completed agreement evidence",
+  "nodes": [
+    {"id":"vika-trigger","name":"VIKA completion","type":"CUSTOM.vikaSignTrigger","typeVersion":1,"position":[240,300],"parameters":{"authentication":"apiKey","events":["envelope.completed"]}},
+    {"id":"vika-evidence","name":"Get VIKA evidence","type":"CUSTOM.vikaSign","typeVersion":1,"position":[480,300],"parameters":{"authentication":"apiKey","resource":"evidence","operation":"get","evidenceAgreementId":"={{ $json.data.agreementId }}"}},
+    {"id":"vika-pdf","name":"Get verified final PDF","type":"CUSTOM.vikaSign","typeVersion":1,"position":[720,300],"parameters":{"authentication":"apiKey","resource":"evidence","operation":"finalPdf","evidenceAgreementId":"={{ $('VIKA completion').item.json.data.agreementId }}"}}
+  ],
+  "connections":{"VIKA completion":{"main":[[{"node":"Get VIKA evidence","type":"main","index":0}]]},"Get VIKA evidence":{"main":[[{"node":"Get verified final PDF","type":"main","index":0}]]}},
+  "settings":{"executionOrder":"v1"},
+  "active":false
+}

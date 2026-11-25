@@ -1,15 +1,52 @@
-'use strict';
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.VikaSignOAuth2Api = void 0;
 class VikaSignOAuth2Api {
-  constructor(){
-    this.name='vikaSignOAuth2Api';this.displayName='VIKA Sign OAuth2 API';this.extends=['oAuth2Api'];this.documentationUrl='https://sign.vikalabs.com/docs/oauth';
-    this.properties=[
-      {displayName:'Grant Type',name:'grantType',type:'hidden',default:'pkce'},
-      {displayName:'Authorization URL',name:'authUrl',type:'hidden',default:'https://sign.vikalabs.com/api/oauth/authorize'},
-      {displayName:'Access Token URL',name:'accessTokenUrl',type:'hidden',default:'https://sign.vikalabs.com/api/oauth/token'},
-      {displayName:'Scope',name:'scope',type:'hidden',default:'agreements:read agreements:write agreements:send acceptances:read acceptances:write templates:read contracts:read contracts:write reports:read webhooks:read webhooks:write offline_access'},
-      {displayName:'Auth URI Query Parameters',name:'authQueryParameters',type:'hidden',default:''},
-      {displayName:'Authentication',name:'authentication',type:'hidden',default:'body'}
+    icon = 'file:../nodes/VikaSign/vikaSign.svg';
+    name = "vikaSignOAuth2Api";
+    displayName = "VIKA Sign OAuth2 API";
+    extends = ["oAuth2Api"];
+    documentationUrl = "https://sign.vikasign.com/docs/oauth";
+    properties = [
+        { displayName: "Webhook Signing Secret", name: "webhookSigningSecret", type: "string", typeOptions: { password: true }, default: "", description: "Optional current signing secret for a coordinated rotation. Use a dedicated credential per trigger" },
+        {
+            displayName: "Grant Type",
+            name: "grantType",
+            type: "hidden",
+            default: "pkce",
+        },
+        {
+            displayName: "Authorization URL",
+            name: "authUrl",
+            type: "hidden",
+            default: "https://sign.vikasign.com/api/oauth/authorize",
+        },
+        {
+            displayName: "Access Token URL",
+            name: "accessTokenUrl",
+            type: "hidden",
+            default: "https://sign.vikasign.com/api/oauth/token",
+        },
+        {
+            displayName: "Scope",
+            name: "scope",
+            type: "string",
+            description: "Space-separated permissions registered for this OAuth client. Include offline_access to allow token renewal",
+            default: "agreements:read agreements:write agreements:send acceptances:read acceptances:write templates:read batches:read batches:write contracts:read contracts:write reports:read webhooks:read webhooks:write offline_access",
+        },
+        {
+            displayName: "Auth URI Query Parameters",
+            name: "authQueryParameters",
+            type: "hidden",
+            default: "",
+        },
+        {
+            displayName: "Authentication",
+            name: "authentication",
+            type: "hidden",
+            default: "body",
+        },
     ];
-  }
 }
-module.exports={VikaSignOAuth2Api};
+exports.VikaSignOAuth2Api = VikaSignOAuth2Api;
+//# sourceMappingURL=VikaSignOAuth2Api.credentials.js.map

@@ -1,0 +1,6 @@
+FROM docker.n8n.io/n8nio/n8n:2.47.7
+
+USER root
+COPY --chown=node:node . /opt/n8n/custom/node_modules/n8n-nodes-vika-sign
+ENV N8N_CUSTOM_EXTENSIONS=/opt/n8n/custom
+USER node
