@@ -1,12 +1,12 @@
 import type { ICredentialType, INodeProperties, IAuthenticateGeneric, ICredentialTestRequest } from "n8n-workflow";
 class VikaSignApi implements ICredentialType {
 icon = 'file:../nodes/VikaSign/vikaSign.svg' as const;
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
 
   name = "vikaSignApi";
 displayName = "VIKA Sign API";

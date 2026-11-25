@@ -20,8 +20,8 @@ const events = [
 ];
 
 class VikaSignTrigger implements INodeType {
-  
-  
+
+
   methods = {loadOptions: {async getEvents(this: ILoadOptionsFunctions) {
     const rows=responseData<{type:string}[]>(await vikaApiRequest.call(this,'GET','/api/v1/webhook-events/catalog'));
     return rows.map(row=>({name:row.type,value:row.type}));
@@ -114,7 +114,7 @@ payloadMode: "full",
               }),
             );
           if (!result || result.status !== "active")
-            throw new NodeOperationError(this.getNode(), 
+            throw new NodeOperationError(this.getNode(),
               String(
                 (result && result.verificationError) ||
                   "VIKA Sign could not verify the n8n webhook URL.",
@@ -166,11 +166,11 @@ payloadMode: "full",
       !/^\d{10}$/.test(timestamp) ||
       Math.abs(Date.now() / 1000 - issued) > 300
     )
-      throw new NodeOperationError(this.getNode(), 
+      throw new NodeOperationError(this.getNode(),
         "VIKA Sign webhook timestamp is outside the allowed five-minute window.",
       );
     if (!Buffer.isBuffer(req.rawBody))
-      throw new NodeOperationError(this.getNode(), 
+      throw new NodeOperationError(this.getNode(),
         "VIKA Sign webhook raw body is required for signature verification.",
       );
     const expected = crypto

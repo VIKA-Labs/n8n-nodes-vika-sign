@@ -3,7 +3,7 @@ import type { INodeTypeDescription, IExecuteFunctions, INodeExecutionData, INode
 import { vikaApiRequest, vikaApiList, responseData, parameter } from "./GenericFunctions";
 
 class VikaSignLookup implements INodeType {
-  
+
   description: INodeTypeDescription = {
       displayName: "VIKA Sign Lookup",
       name: "vikaSignLookup",

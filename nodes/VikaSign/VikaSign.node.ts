@@ -6,8 +6,8 @@ import { vikaApiRequest, vikaApiList, responseData, idempotency, templateInput, 
 import { extendDescription, executeExtra, pdfBytes, loadOptions } from "./Operations";
 
 class VikaSign implements INodeType {
-  
-  
+
+
   description: INodeTypeDescription = {
       displayName: "VIKA Sign",
       name: "vikaSign",
@@ -1253,7 +1253,7 @@ constructor(){extendDescription(this.description);}
               Array.isArray(item) ||
               !String(item.itemKey || item.idempotencyKey || "").trim()
             )
-              throw new NodeOperationError(this.getNode(), 
+              throw new NodeOperationError(this.getNode(),
                 `Batch item ${index + 1} needs a unique itemKey.`,
               );
           if (
@@ -1384,7 +1384,7 @@ constructor(){extendDescription(this.description);}
             data.sha256 &&
             String(data.sha256).toLowerCase() !== calculatedSha256
           )
-            throw new NodeOperationError(this.getNode(), 
+            throw new NodeOperationError(this.getNode(),
               "Final PDF SHA-256 does not match the VIKA Sign evidence metadata.",
             );
           const binary = await this.helpers.prepareBinaryData(
@@ -1418,4 +1418,3 @@ constructor(){extendDescription(this.description);}
   }
 }
 export { VikaSign };
-

@@ -145,4 +145,3 @@ test('rotated credential secret replaces the registration secret without overlap
     else assert.equal((await trigger.webhook.call(context)).workflowData[0][0].id,body.id);
   }
 });
-

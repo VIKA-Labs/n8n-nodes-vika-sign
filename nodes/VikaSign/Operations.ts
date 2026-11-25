@@ -546,7 +546,7 @@ async function executeExtra(
   }
   if (operation === "createSend") {
     if (!p<boolean>("sendApproved", false))
-      throw new NodeOperationError(this.getNode(), 
+      throw new NodeOperationError(this.getNode(),
         "Approval to Send must be enabled after reviewing this exact document and recipients.",
       );
     const participants =
@@ -568,7 +568,7 @@ async function executeExtra(
       throw new NodeOperationError(this.getNode(), "Provide participants with names and valid emails.");
     const base = idempotency(p("idempotencyKey"));
     if (base.length > 160)
-      throw new NodeOperationError(this.getNode(), 
+      throw new NodeOperationError(this.getNode(),
         "Create and Send idempotency key must not exceed 160 characters.",
       );
     const source=p<string>('compositionSource','pdf');
@@ -627,7 +627,7 @@ async function executeExtra(
         headers("send"),
       );
     } catch (error) {
-      throw new NodeOperationError(this.getNode(), 
+      throw new NodeOperationError(this.getNode(),
         `Create and Send failed at ${stage}${agreement?.id ? " for agreement " + agreement.id : ""}. Retry with unchanged inputs and the same idempotency key. ${error.message}`,
       );
     }
