@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased — identity boundaries and editor localization, 2026-12-01
+## Unreleased — identity boundaries and n8n verification language, 2026-12-01
 
 - Clarified that the VIKA API key/OAuth principal, not the n8n execution user, determines API audit identity and tenant scope; documented credential-sharing controls and per-user credential setup.
-- Added editor and credential translations for pt, es, fr, de, it, ja, and zh, with n8n's English fallback for untranslated fields.
+- Kept node, credential, help, error, and package documentation text English-only to meet n8n's verified community-node policy.
 - Documented the current n8n verification policy, provenance publishing requirements, and external release gates.
 
 ## Unreleased — post-signature lifecycle, 2026-11-25

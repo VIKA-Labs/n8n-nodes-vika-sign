@@ -24,11 +24,9 @@ VIKA authorizes each request using the identity behind the configured API key or
 
 An n8n administrator must restrict who can view, edit, share, and execute workflows that use a credential, using the access controls available in that n8n deployment and plan. Anyone allowed to run a workflow with an embedded shared credential may cause requests to execute as that credential's VIKA identity. VIKA still enforces tenant and resource permissions server-side; a workflow parameter cannot switch the credential's tenant. For AI-approved writes, `approverUserId` is a separately verified VIKA human approver and does not change the API caller identity.
 
-### Editor languages
+### Language and verification
 
-The package includes n8n dynamic translations for Portuguese, Spanish, French, German, Italian, Japanese, and Chinese, with English as the source and fallback. Translations cover node headers, common editor fields, and credential labels/help. Untranslated parameters fall back to English; values loaded dynamically from VIKA, node subtitles, API errors, and workflow data are not translated by these files. The selected language is controlled by the n8n instance locale, not by a workflow setting.
-
-Before submitting for n8n verification, review its current language requirements: the published node interface and documentation may be required to remain English-only. Reconcile or remove the multi-language files before verification if that policy remains in force.
+The node interface, credentials, error/help text, and package documentation are maintained in English to comply with n8n's verified community-node requirements. The n8n instance locale can translate n8n's own interface, but does not translate this package's node labels or VIKA-provided values. Keep submitted package documentation and UI text in English.
 
 ## Nodes
 
