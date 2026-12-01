@@ -19,7 +19,7 @@
     "scripts/prepare-workflows.cjs"
   ],
   "scripts": {
-    "build": "n8n-node build",
+    "build": "n8n-node build && node scripts/copy-translations.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",

@@ -1,0 +1,11 @@
+{
+  "header": {
+    "displayName": "VIKA Sign Trigger",
+    "description": "Workflows durch authentifizierte VIKA Sign-Webhooks starten"
+  },
+  "nodeView": {
+    "authentication.displayName": "Authentifizierung",
+    "resource.displayName": "Ressource",
+    "operation.displayName": "Operation"
+  }
+}

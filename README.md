@@ -18,6 +18,18 @@ Install this directory as a local npm package in a disposable n8n instance, or p
 
 The credential determines the organization. Do not put a tenant ID into workflow parameters.
 
+### User identity and tenant isolation
+
+VIKA authorizes each request using the identity behind the configured API key or OAuth grant. n8n does not automatically pass the user who clicked **Execute** to VIKA. If audit attribution must identify each VIKA user, create one API credential per user with that user's VIKA-issued key, or connect a separate OAuth credential as that user. OAuth is preferred for personal delegated access. Never reuse a personal key as a shared team credential.
+
+An n8n administrator must restrict who can view, edit, share, and execute workflows that use a credential, using the access controls available in that n8n deployment and plan. Anyone allowed to run a workflow with an embedded shared credential may cause requests to execute as that credential's VIKA identity. VIKA still enforces tenant and resource permissions server-side; a workflow parameter cannot switch the credential's tenant. For AI-approved writes, `approverUserId` is a separately verified VIKA human approver and does not change the API caller identity.
+
+### Editor languages
+
+The package includes n8n dynamic translations for Portuguese, Spanish, French, German, Italian, Japanese, and Chinese, with English as the source and fallback. Translations cover node headers, common editor fields, and credential labels/help. Untranslated parameters fall back to English; values loaded dynamically from VIKA, node subtitles, API errors, and workflow data are not translated by these files. The selected language is controlled by the n8n instance locale, not by a workflow setting.
+
+Before submitting for n8n verification, review its current language requirements: the published node interface and documentation may be required to remain English-only. Reconcile or remove the multi-language files before verification if that policy remains in force.
+
 ## Nodes
 
 **VIKA Sign** supports agreements, participants, acceptances, batches, templates, contracts, evidence, webhook deliveries, and an executive report. Agreement operations include creating and updating a draft, managing participants, setting authentication and fields, sending, resending invitations, extending the deadline, cancelling, and voiding. The final PDF is returned as n8n binary data. The action node is available in ordinary workflows; the separate read-only lookup node is the AI tool.
@@ -100,4 +112,4 @@ Run `npm ci --ignore-scripts`, `npm run typecheck`, `npm run build`, `npm run li
 
 Before publishing, test both webhook URL modes in a real n8n instance: endpoint challenge, `rawBody` availability, HMAC validation, event delivery, deletion, and reactivation. Test API key and OAuth2, including refresh and renewed consent for the batch scopes. Test at least one agreement through signature completion and final PDF download.
 
-TypeScript, the official build and official lint are now available. Submission remains deferred until functional validation is complete. The source remains in Azure DevOps as requested. Before external distribution, resolve the current n8n repository/provenance requirements and npm publisher authentication, then submit for n8n review. A local passing lint is not verification or n8n Cloud approval. See the [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes.md) and [verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines.md).
+The Azure DevOps pipeline builds a review artifact only; it does not publish to npm. Before n8n verification, this package needs a public GitHub source repository, a GitHub Actions npm workflow with provenance, npm Trusted Publisher setup, a successful community-package scan, and submission through the Creator Portal. The configured repository URL currently points to Azure DevOps. See [`../../docs/N8N_PUBLICATION_READINESS.md`](../../docs/N8N_PUBLICATION_READINESS.md) for the exact remaining setup and evidence. A passing local lint is not verification or n8n Cloud approval. See the [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes.md) and [verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines.md).

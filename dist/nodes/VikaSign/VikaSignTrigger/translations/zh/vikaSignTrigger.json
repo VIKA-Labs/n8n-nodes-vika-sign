@@ -1,0 +1,11 @@
+{
+  "header": {
+    "displayName": "VIKA Sign 触发器",
+    "description": "通过经过身份验证的 VIKA Sign webhook 启动工作流"
+  },
+  "nodeView": {
+    "authentication.displayName": "身份验证",
+    "resource.displayName": "资源",
+    "operation.displayName": "操作"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "header": {
+    "displayName": "VIKA Sign 查询",
+    "description": "以只读方式查询 VIKA Sign 数据"
+  },
+  "nodeView": {
+    "authentication.displayName": "身份验证",
+    "resource.displayName": "资源",
+    "operation.displayName": "操作",
+    "recordId.displayName": "记录 ID"
+  }
+}

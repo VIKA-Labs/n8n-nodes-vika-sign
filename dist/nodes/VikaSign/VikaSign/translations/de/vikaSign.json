@@ -1,0 +1,14 @@
+{
+  "header": {
+    "displayName": "VIKA Sign",
+    "description": "VIKA Sign-Vereinbarungen erstellen, senden und anzeigen"
+  },
+  "nodeView": {
+    "authentication.displayName": "Authentifizierung",
+    "resource.displayName": "Ressource",
+    "operation.displayName": "Operation",
+    "agreementId.displayName": "Vereinbarungs-ID",
+    "participantId.displayName": "Teilnehmer-ID",
+    "contractId.displayName": "Vertrags-ID"
+  }
+}

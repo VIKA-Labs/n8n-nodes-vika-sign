@@ -8,7 +8,7 @@ class VikaSignOAuth2Api {
     extends = ["oAuth2Api"];
     documentationUrl = "https://sign.vikasign.com/docs/oauth";
     properties = [
-        { displayName: "Webhook Signing Secret", name: "webhookSigningSecret", type: "string", typeOptions: { password: true }, default: "", description: "Optional current signing secret for a coordinated rotation. Use a dedicated credential per trigger" },
+        { displayName: "Webhook Signing Secret", name: "webhookSigningSecret", type: "string", typeOptions: { password: true }, default: "", description: "Optional current signing secret for a coordinated rotation. Use one credential per trigger and per VIKA user; do not share personal API keys across operators." },
         {
             displayName: "Grant Type",
             name: "grantType",
@@ -31,7 +31,7 @@ class VikaSignOAuth2Api {
             displayName: "Scope",
             name: "scope",
             type: "string",
-            description: "Space-separated permissions registered for this OAuth client. Include offline_access to allow token renewal",
+            description: "Space-separated permissions registered for this OAuth client. Use one OAuth credential per VIKA user for personal audit attribution. Include offline_access to allow token renewal.",
             default: "agreements:read agreements:write agreements:send acceptances:read acceptances:write templates:read batches:read batches:write contracts:read contracts:write reports:read webhooks:read webhooks:write offline_access",
         },
         {

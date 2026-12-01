@@ -1,0 +1,12 @@
+{
+  "header": {
+    "displayName": "VIKA Sign 検索",
+    "description": "読み取り専用で VIKA Sign データを取得"
+  },
+  "nodeView": {
+    "authentication.displayName": "認証",
+    "resource.displayName": "リソース",
+    "operation.displayName": "操作",
+    "recordId.displayName": "レコード ID"
+  }
+}

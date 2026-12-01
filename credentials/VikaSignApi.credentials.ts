@@ -12,7 +12,7 @@ icon = 'file:../nodes/VikaSign/vikaSign.svg' as const;
 displayName = "VIKA Sign API";
 documentationUrl = "https://sign.vikasign.com/docs/api";
 properties: INodeProperties[] = [
-{displayName:"Webhook Signing Secret",name:"webhookSigningSecret",type:"string",typeOptions:{password:true},default:"",description:"Optional current signing secret for a coordinated rotation. Use a dedicated credential per trigger"},
+{displayName:"Webhook Signing Secret",name:"webhookSigningSecret",type:"string",typeOptions:{password:true},default:"",description:"Optional current signing secret for a coordinated rotation. Use one credential per trigger and per VIKA user; do not share personal API keys across operators."},
       {
         displayName: "API Key",
         name: "apiKey",
@@ -20,6 +20,7 @@ properties: INodeProperties[] = [
         typeOptions: { password: true },
         default: "",
         required: true,
+        description: "Use an API key issued to the VIKA user who should appear in audit records. Create a separate n8n credential for each user; execution identity follows this key, not the person who starts the workflow.",
       },
       {
         displayName: "Base URL",

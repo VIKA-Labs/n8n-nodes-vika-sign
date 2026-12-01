@@ -1,27 +1,23 @@
-# n8n connector release status — updated 2026-11-19
+# n8n connector release status
 
-The current working package is 1.3.0. Strict TypeScript, the official build and lint pass; 19 connector tests and 6 lifecycle API tests pass. Remote executions 6/7 validated additional lifecycle, template and draft-batch operations; execution 8 passed a real OAuth PKCE read after browser login. See `../../docs/N8N_RELEASE_1_3_2026-11-19.md` for current evidence and remaining work. The older gate list below is historical and is superseded by that report where the status differs. External submission is deferred until functional completion as requested.
+Updated: 2026-12-01
 
-## Implemented in the workspace
+The package source is version 1.3.0. Its post-signature, lifecycle, batch, webhook, and agreement flows have been exercised in the production VIKA tenant through the remote n8n homologation instance; evidence is recorded in the dated reports under `../../docs/`. The latest requested release adjustments document how per-user API identity and tenant isolation work, and add editor/credential translations for Portuguese, Spanish, French, German, Italian, Japanese, and Chinese.
 
-- Configured HTTPS origin is used consistently by API key actions.
-- OAuth requests include batch read/write scopes.
-- Webhook trigger checks the signed raw body, timestamp age and repeated event IDs.
-- Agreement actions cover draft update, participant list/update/remove, authentication, fields, invitation resend, deadline extension, cancellation and voiding, in addition to the earlier actions.
-- Participant creation accepts phone, CPF and signing order.
-- Long idempotency keys are rejected instead of silently truncated.
-- Focused automated tests, English package README and packaging dry run are available.
-- List actions expose page size, offset and automatic pagination up to 10,000 records.
-- Visual template values/roles and batch input items, retry for safe calls, PDF hash check, six importable starter workflows, and a read-only AI lookup node are implemented in version 1.2.0 and deployed to the remote n8n sandbox.
+## Implemented
 
-## Release gates still open
+- API key and OAuth credentials explicitly describe the VIKA principal used for API/audit identity. The README explains that n8n does not automatically forward the workflow runner's identity and that personal credentials and n8n sharing restrictions are needed for per-user attribution.
+- Dynamic node and credential translation files exist for `pt`, `es`, `fr`, `de`, `it`, `ja`, and `zh`, using English as fallback. Translation coverage is partial; dynamically loaded option values, subtitles, API errors, and workflow data are not translated by these files.
+- The package uses the official `@n8n/node-cli` build/lint toolchain and has no production runtime dependencies declared.
+- The package's 1.3.0 capability set and production homologation evidence are documented in `README.md`, `COMPATIBILITY.md`, and `../../docs/N8N_*.md`.
 
-1. **Runtime validation:** the package is installed in a remote self-hosted n8n 2.47.7 sandbox. Both nodes load, an API key for the VIKA production tenant passes n8n's credential test, and a read-only workflow completed successfully. OAuth consent/refresh, both webhook URL modes, challenge response, raw body, signed events, restart, and deactivation remain to be tested. See `../../docs/N8N_HOMOLOGACAO_REMOTA.md`.
-2. **API end-to-end:** the API-key agreement cycle passed on 2026-11-19: create, participant, email send, real signature, authenticated completion webhook, evidence and matching final PDF SHA-256 (n8n executions 3 and 5). See `../../docs/N8N_CICLO_COMPLETO_2026-11-19.md`. Each remaining lifecycle action, OAuth and batch operation still needs its own live validation.
-3. **n8n verification readiness:** migrate the node source to TypeScript and current n8n node scaffolding, run the official community package scan and UX checks, and fix findings. The current syntax check is not equivalent.
-   A local attempt to run `npx @n8n/scan-community-package ./` failed while resolving the unpublished package (`Cannot read properties of undefined (reading 'latest')`); this is not a passing scan.
-4. **Public source and provenance:** publish the package from a public GitHub repository using GitHub Actions with npm provenance and matching package metadata. The configured workspace remote is Azure DevOps, so a public GitHub repository cannot be inferred from it.
-5. **External review:** submit the published package to the n8n Creator Portal and wait for approval before claiming verified status or n8n Cloud availability.
-6. **Expansion backlog:** visual template fields and roles, batch input items, bounded safe retry, PDF hash check, and importable workflows are implemented but need live operation tests with disposable production-tenant records. Obligations/renewals require a stable public API and scope model; currently only contract data with risk fields is available through the read-only lookup. Cross-system archive and AI approval workflows still require design and validation. See `../../docs/ESTUDO_N8N_CONCORRENCIA_2026-11-16.md`.
+## External publication gates
 
-These gates are explicit to prevent the source package from being mistaken for a production or verified integration.
+1. The only configured Git remote is Azure DevOps. n8n verification requires the package repository link to resolve to a public GitHub repository; the exact `owner/repository` has not been provided or configured.
+2. A root `.github/workflows/publish.yml` is prepared in this branch, with validation, tag/version matching, provenance publishing, and the official package scan. It has not been copied to a public GitHub repository or run there.
+3. `npm whoami` returns `ENEEDAUTH`. npm Trusted Publishing must be configured by a maintainer with access to the package and the confirmed GitHub repository/workflow.
+4. The n8n verification guidelines currently require English-only node UI and documentation. This release includes non-English translations; the GitHub publish workflow now blocks until that conflict is resolved.
+5. Run the official `@n8n/scan-community-package` against the final package artifact and resolve its findings.
+6. Publish through the configured workflow, submit in the n8n Creator Portal, and wait for review. Do not claim verified status or n8n Cloud availability before acceptance.
+
+See [`../../docs/N8N_PUBLICATION_READINESS.md`](../../docs/N8N_PUBLICATION_READINESS.md) for the precise information and access needed. The Azure DevOps pipeline creates an internal review artifact only; it is not an npm release pipeline.

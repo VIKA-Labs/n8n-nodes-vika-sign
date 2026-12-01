@@ -1,0 +1,12 @@
+{
+  "header": {
+    "displayName": "Consulta VIKA Sign",
+    "description": "Consultar dados VIKA Sign em modo somente leitura"
+  },
+  "nodeView": {
+    "authentication.displayName": "Autenticação",
+    "resource.displayName": "Recurso",
+    "operation.displayName": "Operação",
+    "recordId.displayName": "ID do registro"
+  }
+}
