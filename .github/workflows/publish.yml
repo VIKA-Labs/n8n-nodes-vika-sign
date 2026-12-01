@@ -1,0 +1,56 @@
+name: Publish n8n community node
+
+on:
+  push:
+    tags:
+      - 'n8n-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Validate package
+        run: npm run typecheck && npm run build && npm run lint && npm test
+      - name: Check release tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          PACKAGE_VERSION="$(node -p "require('./package.json').version")"
+          test "$RELEASE_TAG" = "n8n-v$PACKAGE_VERSION"
+      - name: Verify npm repository points to this public GitHub repository
+        working-directory: .
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node - <<'NODE'
+          const pkg = require('./package.json');
+          const actual = String(pkg.repository?.url ?? '').replace(/^git\+/, '').replace(/\.git$/, '').replace(/\/$/, '');
+          const expected = `https://github.com/${process.env.GITHUB_REPOSITORY}`;
+          if (actual !== expected) {
+            console.error(`package.json repository.url must be ${expected} (got ${actual || '<empty>'})`);
+            process.exit(1);
+          }
+          NODE
+      - name: Enforce n8n verification language policy
+        run: node scripts/check-verification-locales.cjs
+      - name: Publish with npm provenance
+        env:
+          # Bootstrap only; configure npm Trusted Publishing once the package exists,
+          # then remove this secret to use OIDC exclusively.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+      - name: Run n8n community package scan
+        run: npx --yes @n8n/scan-community-package "n8n-nodes-vika-sign@$(node -p "require('./package.json').version")"
