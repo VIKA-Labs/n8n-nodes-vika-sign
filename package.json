@@ -55,7 +55,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://vikalabs.visualstudio.com/VIKASign/_git/VIKASign",
-    "directory": "connectors/n8n"
+    "url": "https://github.com/VIKA-Labs/n8n-nodes-vika-sign.git"
   }
 }
