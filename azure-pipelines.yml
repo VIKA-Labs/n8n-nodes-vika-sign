@@ -1,5 +1,12 @@
-trigger: none
-pr: none
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
 
 pool:
   vmImage: ubuntu-latest
@@ -8,14 +15,15 @@ steps:
   - task: NodeTool@0
     inputs:
       versionSpec: '24.x'
+    displayName: Use Node.js 24
   - script: npm ci --ignore-scripts
-    workingDirectory: connectors/n8n
+    workingDirectory: .
     displayName: Install locked development dependencies
   - script: npm run typecheck && npm run build && npm run lint && npm test
-    workingDirectory: connectors/n8n
+    workingDirectory: .
     displayName: Validate community node package
   - script: npm pack --pack-destination "$(Build.ArtifactStagingDirectory)"
-    workingDirectory: connectors/n8n
+    workingDirectory: .
     displayName: Build private review artifact
   - task: PublishPipelineArtifact@1
     inputs:
