@@ -5,6 +5,12 @@ on:
     tags:
       - 'n8n-v*'
   workflow_dispatch:
+    inputs:
+      stage_release:
+        description: 'Stage the current package version for npm approval'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,6 +27,8 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      - name: Install npm with staged publishing support
+        run: npm install --global npm@latest
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
       - name: Validate package
@@ -48,16 +56,16 @@ jobs:
           NODE
       - name: Enforce n8n verification language policy
         run: node scripts/check-verification-locales.cjs
-      - name: Publish with npm provenance
-        if: github.event_name == 'push'
+      - name: Stage package with npm provenance
+        if: github.event_name == 'push' || inputs.stage_release
         env:
-          # Bootstrap only; configure npm Trusted Publishing once the package exists,
-          # then remove this secret to use OIDC exclusively.
+          # Temporary bootstrap credential. Configure npm Trusted Publishing after
+          # the placeholder package exists, then remove this secret and use OIDC.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
+        run: npm stage publish --provenance
       - name: Run n8n community package scan
-        if: github.event_name == 'push'
-        run: npx --yes @n8n/scan-community-package "n8n-nodes-vika-sign@$(node -p "require('./package.json').version")"
+        if: github.event_name == 'push' || inputs.stage_release
+        run: npx --yes @n8n/scan-community-package .
       - name: Run local n8n community package scan
         if: github.event_name == 'workflow_dispatch'
         run: npx --yes @n8n/scan-community-package .
