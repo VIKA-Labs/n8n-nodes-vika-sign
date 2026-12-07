@@ -62,7 +62,7 @@ jobs:
           # Temporary bootstrap credential. Configure npm Trusted Publishing after
           # the placeholder package exists, then remove this secret and use OIDC.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm stage publish --provenance
+        run: npm stage publish --provenance --access public
       - name: Run n8n community package scan
         if: github.event_name == 'push' || inputs.stage_release
         run: npx --yes @n8n/scan-community-package .
