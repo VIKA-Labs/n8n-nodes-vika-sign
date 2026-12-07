@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'n8n-v*'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
       - name: Validate package
         run: npm run typecheck && npm run build && npm run lint && npm test
       - name: Check release tag matches package version
+        if: github.event_name == 'push'
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
@@ -47,10 +49,15 @@ jobs:
       - name: Enforce n8n verification language policy
         run: node scripts/check-verification-locales.cjs
       - name: Publish with npm provenance
+        if: github.event_name == 'push'
         env:
           # Bootstrap only; configure npm Trusted Publishing once the package exists,
           # then remove this secret to use OIDC exclusively.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
       - name: Run n8n community package scan
+        if: github.event_name == 'push'
         run: npx --yes @n8n/scan-community-package "n8n-nodes-vika-sign@$(node -p "require('./package.json').version")"
+      - name: Run local n8n community package scan
+        if: github.event_name == 'workflow_dispatch'
+        run: npx --yes @n8n/scan-community-package .
