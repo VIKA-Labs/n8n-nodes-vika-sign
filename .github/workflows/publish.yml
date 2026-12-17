@@ -62,7 +62,9 @@ jobs:
         run: npm stage publish --provenance --access public
       - name: Run n8n community package scan
         if: github.event_name == 'push' || inputs.stage_release
-        run: npx --yes @n8n/scan-community-package .
+        # The scanner cannot parse `npm pack --json` from npm 11+; run it with npm 10.
+        run: npx --yes npm@10 exec --yes -- @n8n/scan-community-package .
       - name: Run local n8n community package scan
         if: github.event_name == 'workflow_dispatch'
-        run: npx --yes @n8n/scan-community-package .
+        # The scanner cannot parse `npm pack --json` from npm 11+; run it with npm 10.
+        run: npx --yes npm@10 exec --yes -- @n8n/scan-community-package .
