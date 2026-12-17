@@ -18,6 +18,16 @@ Install this directory as a local npm package in a disposable n8n instance, or p
 
 The credential determines the organization. Do not put a tenant ID into workflow parameters.
 
+### Connecting with OAuth2 (recommended)
+
+Each VIKA organization registers its own n8n instances; there is no shared client ID.
+
+1. In VIKA Sign, an owner or admin opens **Administration → Apps and integrations → VIKA Sign for n8n → Configure deployment**, enters the n8n address (self-hosted or n8n Cloud, for example `https://n8n.example.com`) under **Connect n8n instances with OAuth**, and copies the generated client ID (`vka_n8n_…`). The redirect URL is registered as `<n8n address>/rest/oauth2-credential/callback`; HTTPS is required except on localhost.
+2. In n8n, create a **VIKA Sign OAuth2 API** credential, paste the client ID, leave the client secret empty and select **Connect my account**. The client is public and uses PKCE.
+3. The first connection must be made by an owner or admin, which authorizes the organization for the requested scopes. Afterwards each n8n user connects their own VIKA account, so API audit records the user who connected the credential.
+
+The client only accepts users from the organization that registered it. Removing the instance in VIKA revokes every access and refresh token issued through it. The API key credential remains available for server-to-server use.
+
 ### User identity and tenant isolation
 
 VIKA authorizes each request using the identity behind the configured API key or OAuth grant. n8n does not automatically pass the user who clicked **Execute** to VIKA. If audit attribution must identify each VIKA user, create one API credential per user with that user's VIKA-issued key, or connect a separate OAuth credential as that user. OAuth is preferred for personal delegated access. Never reuse a personal key as a shared team credential.
@@ -110,4 +120,4 @@ Run `npm ci --ignore-scripts`, `npm run typecheck`, `npm run build`, `npm run li
 
 Before publishing, test both webhook URL modes in a real n8n instance: endpoint challenge, `rawBody` availability, HMAC validation, event delivery, deletion, and reactivation. Test API key and OAuth2, including refresh and renewed consent for the batch scopes. Test at least one agreement through signature completion and final PDF download.
 
-The Azure DevOps pipeline builds a review artifact only; it does not publish to npm. This package is maintained at [VIKA-Labs/n8n-nodes-vika-sign](https://github.com/VIKA-Labs/n8n-nodes-vika-sign). The GitHub Actions release workflow at `.github/workflows/publish.yml` validates the package, publishes with npm provenance, and runs the official community package scan. npm Trusted Publishing or a temporary bootstrap token must be configured by a package maintainer before the first release. A passing build or scan is not n8n verification or n8n Cloud approval. See [release status](RELEASE-STATUS.md), the [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes.md), and [verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines.md).
+The Azure DevOps pipeline builds a review artifact only; it does not publish to npm. This package is maintained at [VIKA-Labs/n8n-nodes-vika-sign](https://github.com/VIKA-Labs/n8n-nodes-vika-sign). The GitHub Actions release workflow at `.github/workflows/publish.yml` validates the package, publishes with npm provenance, and runs the official community package scan. Releases authenticate through npm Trusted Publishing (GitHub OIDC) with stage-only permission; every staged version is approved by a maintainer with two-factor authentication. A passing build or scan is not n8n verification or n8n Cloud approval. See [release status](RELEASE-STATUS.md), the [submission guide](https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes.md), and [verification guidelines](https://docs.n8n.io/connect/create-nodes/build-your-node/reference/verification-guidelines.md).

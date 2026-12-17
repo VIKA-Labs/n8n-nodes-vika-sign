@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 — 2026-12-17
+
+- Documented per-organization OAuth2 setup: VIKA owners/admins register each n8n instance to obtain a tenant-bound public PKCE client ID; each n8n user then connects their own VIKA account.
+- Documented npm Trusted Publishing with stage-only permission. No functional changes.
+
 ## Unreleased — identity boundaries and n8n verification language, 2026-12-01
 
 - Clarified that the VIKA API key/OAuth principal, not the n8n execution user, determines API audit identity and tenant scope; documented credential-sharing controls and per-user credential setup.
